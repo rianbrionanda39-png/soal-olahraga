@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PAK RIAN - SUMATIF AKHIR PJOK SMPN BINSUS DUMAI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+    
+    body { 
+      background: #0b0914; 
+      color: #ffffff; 
+      min-height: 100vh;
+      min-height: 100dvh; 
+      display: flex; 
+      flex-direction: column; 
+      overflow-x: hidden; 
+    }
+
+    /* HEADER UTAMA SAAT UJIAN */
+    .top-header { 
+      background: #161224; 
+      height: 58px; 
+      border-bottom: 3px solid #ff007f; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 0 12px; 
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.4); 
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      gap: 6px;
+    }
+
+    /* JAM DIGITAL HITUNG MUNDUR DI SISI KIRI */
+    .left-header-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .timer-box {
+      background: #0b0914;
+      border: 2px solid #00f0ff;
+      color: #00f0ff;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+      flex-shrink: 0;
+    }
+    .timer-box.timer-warning {
+      border-color: #ef4444;
+      color: #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+      animation: blinkTimer 1s infinite;
+    }
+    @keyframes blinkTimer {
+      50% { opacity: 0.45; }
+    }
+    .student-badge { 
+      font-size: 12px; 
+      color: #e2e8f0; 
+      font-weight: bold; 
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+
+    .status-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .cheat-badge { background: #dc2626; padding: 4px 7px; border-radius: 8px; font-size: 10px; font-weight: 900; color: #fff; }
+    .rank-badge { background: linear-gradient(135deg, #7928ca, #ff007f); padding: 4px 8px; border-radius: 10px; font-size: 10px; font-weight: 900; color: #ffe600; border: 1px solid #ffe600; }
+    .score-badge { font-size: 13px; font-weight: 900; color: #ffe600; }
+
+    /* COVER / START SCREEN */
+    .start-screen { 
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+      background: radial-gradient(circle, #282142 0%, #0b0914 100%); 
+      z-index: 9998; display: flex; flex-direction: column; 
+      align-items: center; padding: 15px; text-align: center; overflow-y: auto; 
+    }
+
+    /* KOP SURAT RESMI SMPN BINSUS DUMAI */
+    .kop-surat {
+      background: #ffffff;
+      color: #000000;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 3px solid #00f0ff;
+      box-shadow: 0 4px 20px rgba(0, 240, 255, 0.35);
+    }
+    .kop-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kop-logo {
+      width: 58px;
+      height: 66px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .kop-text {
+      flex: 1;
+      text-align: center;
+      line-height: 1.25;
+    }
+    .kop-pemkot {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #111;
+    }
+    .kop-sekolah {
+      font-size: 14px;
+      font-weight: 900;
+      color: #000;
+      margin: 2px 0;
+    }
+    .kop-alamat {
+      font-size: 10px;
+      color: #333;
+    }
+    .kop-line {
+      border: 0;
+      height: 3px;
+      background: #000;
+      margin-top: 8px;
+      border-bottom: 1px solid #000;
+    }
+
+    /* JUDUL MAPEL & NAMA PAK RIAN */
+    .exam-banner {
+      width: 100%;
+      max-width: 540px;
+      background: #161224;
+      border: 2px solid #00f0ff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .exam-title { color: #00f0ff; font-size: 18px; font-weight: 900; text-transform: uppercase; }
+    .exam-sub { color: #ffe600; font-size: 12px; font-weight: 800; margin-top: 3px; }
+    .cover-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .teacher-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff007f, #7928ca);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid #ffe600;
+    }
+    
+    /* KOTAK PERINGATAN TEGAS HURUF BESAR */
+    .warning-box {
+      background: rgba(220, 38, 38, 0.22);
+      border: 2px solid #ef4444;
+      border-radius: 14px;
+      padding: 10px;
+      width: 100%;
+      max-width: 540px;
+      margin-bottom: 10px;
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.35;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+    }
+    .warning-box span { color: #ffe600; display: block; font-size: 12px; margin-bottom: 2px; }
+
+    .student-form { background: #161224; border: 3px solid #ff007f; padding: 14px; border-radius: 16px; width: 100%; max-width: 540px; margin-bottom: 12px; text-align: left; box-shadow: 0 0 20px rgba(255, 0, 127, 0.3); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; color: #ffe600; font-weight: bold; margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; padding: 11px; font-size: 15px; border-radius: 10px; border: 2px solid #7928ca; background: #0b0914; color: #fff; outline: none; font-weight: bold; }
+    
+    .start-btn { background: linear-gradient(135deg, #00f0ff, #7928ca); color: #fff; font-size: 17px; font-weight: 900; padding: 14px 30px; border: 2px solid #fff; border-radius: 30px; cursor: pointer; box-shadow: 0 0 18px rgba(0, 240, 255, 0.6); width: 100%; max-width: 540px; text-transform: uppercase; margin-bottom: 15px; }
+
+    /* POPUP PERINGATAN CURANG */
+    .cheat-modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.92); z-index: 10000;
+      flex-direction: column; justify-content: center; align-items: center; padding: 25px; text-align: center;
+    }
+    .cheat-card {
+      background: #1f0909; border: 3px solid #ef4444; border-radius: 20px;
+      padding: 25px; max-width: 360px; box-shadow: 0 0 30px #ef4444;
+    }
+    .cheat-title { font-size: 22px; font-weight: 900; color: #ef4444; margin-bottom: 10px; text-transform: uppercase; }
+    .cheat-desc { font-size: 15px; font-weight: 800; color: #fff; margin-bottom: 20px; line-height: 1.4; text-transform: uppercase; }
+    .cheat-btn { background: #ef4444; color: #fff; border: none; padding: 14px 25px; border-radius: 25px; font-size: 16px; font-weight: 900; cursor: pointer; width: 100%; text-transform: uppercase; }
+
+    /* QUIZ CONTAINER */
+    .quiz-container { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 15px; max-width: 540px; margin: 0 auto; width: 100%; }
+    
+    .question-card { background: #161224; border: 2px solid #7928ca; border-radius: 16px; padding: 18px; width: 100%; text-align: center; margin-bottom: 15px; box-shadow: 0 0 12px rgba(121, 40, 202, 0.3); }
+    .q-number { font-size: 13px; color: #00f0ff; font-weight: bold; margin-bottom: 8px; }
+    .q-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.5; margin-bottom: 10px; text-align: left; }
+
+    /* OPTIONS CARDS (OBJEKTIF TANPA HURUF A B C D) */
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 12px; width: 100%; }
+    .option-card { background: #161224; border: 2px solid #332a54; border-radius: 14px; padding: 14px 16px; font-size: 14.5px; font-weight: 700; color: #fff; text-align: left; line-height: 1.4; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 8px rgba(0,0,0,0.4); }
+    .option-card:active { transform: scale(0.98); }
+    .option-card.correct-selected { background: #10b981 !important; border-color: #fff !important; color: #fff !important; box-shadow: 0 0 15px #10b981; }
+
+    /* RESULT SCREEN */
+    .result-screen { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #282142 0%, #0b0914 100%); z-index: 9999; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center; }
+    .result-title { font-size: 24px; font-weight: 900; color: #ffe600; margin-bottom: 8px; text-transform: uppercase; }
+    .result-score { font-size: 48px; font-weight: 900; color: #00f0ff; text-shadow: 0 0 20px #00f0ff; margin-bottom: 8px; }
+    .result-detail { font-size: 14px; color: #e2e8f0; margin-bottom: 12px; font-weight: bold; }
+    .result-rank { font-size: 19px; font-weight: 900; color: #ff007f; margin-bottom: 15px; background: #161224; padding: 10px 20px; border-radius: 20px; border: 2px solid #ff007f; }
+    .sync-status { font-size: 14px; color: #10b981; font-weight: bold; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- MODAL PERINGATAN CURANG -->
+  <div class="cheat-modal" id="cheat-modal">
+    <div class="cheat-card">
+      <div class="cheat-title">⚠️ PERINGATAN PELANGGARAN! ⚠️</div>
+      <div class="cheat-desc" id="cheat-msg">ANDA TERDETEKSI MEMBUKA TAB / APLIKASI LAIN!</div>
+      <button class="cheat-btn" type="button" onclick="closeCheatModal()">SAYA MENGERTI & LANJUTKAN</button>
+    </div>
+  </div>
+
+  <!-- COVER / START SCREEN -->
+  <div class="start-screen" id="start-screen">
+    
+    <!-- KOP SURAT DENGAN LOGO KOTA DUMAI & LOGO SMPN BINSUS -->
+    <div class="kop-surat">
+      <div class="kop-grid">
+        <img src="logo-dumai.png" alt="Logo Kota Dumai" class="kop-logo">
+        <div class="kop-text">
+          <div class="kop-pemkot">PEMERINTAH KOTA DUMAI</div>
+          <div class="kop-sekolah">SMP NEGERI BINAAN KHUSUS DUMAI</div>
+          <div class="kop-alamat">Jalan Putri Tujuh, Teluk Binjai, Dumai Timur, Dumai Riau 28811</div>
+          <div class="kop-alamat">Laman: www.smpnbinsuskotadumai.sch.id | Pos-el: smpnbinsus@ymail.com</div>
+        </div>
+        <img src="logo-binsus.png" alt="Logo SMPN Binsus" class="kop-logo">
+      </div>
+      <hr class="kop-line">
+    </div>
+
+    <div class="exam-banner">
+      <div class="exam-title">SOAL PENDIDIKAN JASMANI, OLAHRAGA & KESEHATAN</div>
+      <div class="exam-sub">SUMATIF AKHIR • 50 SOAL • WAKTU 60 MENIT</div>
+      <div class="cover-controls">
+        <div class="teacher-tag">🏃‍♂️ Guru Pengampu: PAK RIAN</div>
+      </div>
+    </div>
+    
+    <div class="warning-box">
+      <span>⚠️ HATI-HATI! PERINGATAN KERAS! ⚠️</span>
+      JIKA NIAT TAK BAIK MEMBUKA TAB LAIN / GOOGLE / APLIKASI LAIN SEBANYAK 3 KALI, SISTEM OTOMATIS MENGHENTIKAN UJIAN, MENGIRIM NILAI APA ADANYA, DAN ANDA DINYATAKAN GAGAL UJIAN!
+    </div>
+
+    <div class="student-form">
+      <div class="form-group">
+        <label for="student-name">Nama Lengkap Murid:</label>
+        <input type="text" id="student-name" placeholder="Ketik nama lengkap..." autocomplete="off">
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label for="student-class">Pilih Kelas (7.1 - 7.8):</label>
+        <select id="student-class">
+          <option value="">-- PILIH KELAS ANDA --</option>
+          <option value="7.1">Kelas 7.1</option>
+          <option value="7.2">Kelas 7.2</option>
+          <option value="7.3">Kelas 7.3</option>
+          <option value="7.4">Kelas 7.4</option>
+          <option value="7.5">Kelas 7.5</option>
+          <option value="7.6">Kelas 7.6</option>
+          <option value="7.7">Kelas 7.7</option>
+          <option value="7.8">Kelas 7.8</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="button" class="start-btn" id="btn-mulai-ujian" onclick="startQuiz()">MULAI UJIAN 🚀</button>
+  </div>
+
+  <!-- HEADER UJIAN DENGAN JAM DIGITAL MUNDUR 60 MENIT DI SISI KIRI -->
+  <div class="top-header">
+    <div class="left-header-group">
+      <div class="timer-box" id="timer-display">60:00</div>
+      <div class="student-badge" id="display-student">Siswa: -</div>
+    </div>
+    <div class="status-group">
+      <div class="cheat-badge" id="cheat-badge">PEL: 0/3</div>
+      <div class="rank-badge" id="rank-badge">WARRIOR</div>
+      <div class="score-badge" id="score-badge">0</div>
+    </div>
+  </div>
+
+  <!-- QUIZ CONTAINER -->
+  <div class="quiz-container" id="quiz-area" style="display:none;">
+    <div class="question-card">
+      <div class="q-number" id="q-number">SOAL 1 / 50</div>
+      <div class="q-title" id="q-title">Memuat soal...</div>
+    </div>
+
+    <div class="options-grid" id="options-container"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div class="result-screen" id="result-screen">
+    <div class="result-title" id="result-title">HASIL SUMATIF AKHIR PJOK</div>
+    <div class="result-score" id="final-score">0 / 100</div>
+    <div class="result-detail" id="final-detail">Terjawab: 0 | Benar: 0 dari 50 Soal</div>
+    <div class="result-rank" id="final-rank">RANK: WARRIOR</div>
+    <div class="sync-status" id="sync-status">⏳ Mengirim nilai ke Tab Kelas di Google Sheets Pak Rian...</div>
+    <button type="button" class="start-btn" onclick="location.reload()">SELESAI ✅</button>
+  </div>
+
+  <script>
+    // GANTI URL DI BAWAH INI DENGAN URL GOOGLE APPS SCRIPT MILIK PAK RIAN
+    const GOOGLE_SHEET_SCRIPT_URL = "TEMPEL_URL_GOOGLE_APPS_SCRIPT_PAK_RIAN_DI_SINI";
+
+    let studentName = "";
+    let studentClass = "";
+    let currentQuestionIdx = 0;
+    let answeredCount = 0;
+    let correctCount = 0;
+    let score = 0;
+    let quizList = [];
+    let isAnswering = false;
+    let examActive = false;
+    let cheatCount = 0;
+    let isFailedByCheat = false;
+    let isTimeUp = false;
+
+    // TIMER 60 MENIT (3600 DETIK)
+    let remainingSeconds = 60 * 60;
+    let timerInterval = null;
+
+    // =========================================================================
+    // BANK 50 SOAL PJOK (BASKET, SEPAK BOLA, LARI ESTAFET, KEBUGARAN JASMANI)
+    // KOMPOSISI: 20 SOAL C1-C3 | 20 SOAL HOTS (C4) | 10 SOAL STEM
+    // =========================================================================
+    const BASE_QUESTIONS = [
+      // --- BAGIAN 1: C1 - C3 (20 SOAL: NO. 1 - 20) ---
+      // 1 (Basket C1)
+      {
+        "question": "Jumlah pemain inti dalam satu regu permainan bola basket yang berada di lapangan saat pertandingan berlangsung adalah...",
+        "options": [
+          "5 orang",
+          "6 orang",
+          "11 orang",
+          "7 orang"
+        ],
+        "answer": "5 orang"
+      },
+      // 2 (Basket C2)
+      {
+        "question": "Teknik mengoper bola basket dengan cara memantulkan bola terlebih dahulu ke lantai sebelum diterima oleh rekan satu tim disebut...",
+        "options": [
+          "Bounce pass",
+          "Chest pass",
+          "Overhead pass",
+          "Baseball pass"
+        ],
+        "answer": "Bounce pass"
+      },
+      // 3 (Basket C2)
+      {
+        "question": "Tembakan yang dilakukan dari luar garis lengkung (three-point line) dalam permainan bola basket dan berhasil masuk ke keranjang bernilai...",
+        "options": [
+          "3 poin",
+          "2 poin",
+          "1 poin",
+          "4 poin"
+        ],
+        "answer": "3 poin"
+      },
+      // 4 (Basket C1)
+      {
+        "question": "Induk organisasi olahraga bola basket tingkat internasional yang menaungi kejuaraan dunia adalah...",
+        "options": [
+          "FIBA",
+          "FIFA",
+          "IAAF",
+          "PERBASI"
+        ],
+        "answer": "FIBA"
+      },
+      // 5 (Basket C3)
+      {
+        "question": "Gerakan berputar ke segala arah dengan bertumpu pada salah satu kaki sebagai poros sambil memegang bola basket untuk menghindari sergapan lawan dinamakan...",
+        "options": [
+          "Pivot",
+          "Lay-up",
+          "Rebound",
+          "Dribbling"
+        ],
+        "answer": "Pivot"
+      },
+      // 6 (Sepak Bola C1)
+      {
+        "question": "Bagian kaki yang paling sering digunakan untuk menghasilkan operan datar jarak pendek yang akurat dalam permainan sepak bola adalah...",
+        "options": [
+          "Kaki bagian dalam",
+          "Ujung jari kaki",
+          "Tumit kaki",
+          "Telapak kaki bagian belakang"
+        ],
+        "answer": "Kaki bagian dalam"
+      },
+      // 7 (Sepak Bola C2)
+      {
+        "question": "Apabila bola keluar melewati garis samping lapangan sepak bola setelah terakhir kali disentuh oleh pemain bertahan, maka pertandingan dilanjutkan dengan...",
+        "options": [
+          "Lemparan ke dalam (throw-in)",
+          "Tendangan sudut (corner kick)",
+          "Tendangan gawang (goal kick)",
+          "Tendangan bebas tidak langsung"
+        ],
+        "answer": "Lemparan ke dalam (throw-in)"
+      },
+      // 8 (Sepak Bola C1)
+      {
+        "question": "Durasi waktu normal dalam satu pertandingan sepak bola resmi yang terbagi menjadi dua babak adalah...",
+        "options": [
+          "2 x 45 menit",
+          "2 x 35 menit",
+          "2 x 40 menit",
+          "4 x 10 menit"
+        ],
+        "answer": "2 x 45 menit"
+      },
+      // 9 (Sepak Bola C2)
+      {
+        "question": "Hukuman tendangan penalti diberikan oleh wasit apabila pemain bertahan melakukan pelanggaran di dalam...",
+        "options": [
+          "Kotak penalti (area 16 meter) timnya sendiri",
+          "Lingkaran tengah lapangan",
+          "Area sudut lapangan lawan",
+          "Luar garis samping lapangan"
+        ],
+        "answer": "Kotak penalti (area 16 meter) timnya sendiri"
+      },
+      // 10 (Sepak Bola C3)
+      {
+        "question": "Untuk menghasilkan tendangan keras dan melambung jauh ke arah gawang dalam sepak bola, perkenaan bola yang tepat adalah menggunakan...",
+        "options": [
+          "Punggung kaki (kura-kura kaki)",
+          "Sisi luar pergelangan kaki",
+          "Ujung sepatu bagian depan",
+          "Telapak kaki bagian tengah"
+        ],
+        "answer": "Punggung kaki (kura-kura kaki)"
+      },
+      // 11 (Estafet C1)
+      {
+        "question": "Nomor lari estafet (lari sambung) yang resmi diperlombakan pada cabang atletik lintasan adalah...",
+        "options": [
+          "4 x 100 meter dan 4 x 400 meter",
+          "4 x 50 meter dan 4 x 200 meter",
+          "4 x 800 meter dan 4 x 1500 meter",
+          "4 x 60 meter dan 4 x 300 meter"
+        ],
+        "answer": "4 x 100 meter dan 4 x 400 meter"
+      },
+      // 12 (Estafet C2)
+      {
+        "question": "Jenis start yang digunakan oleh pelari pertama dalam perlombaan lari estafet 4 x 100 meter adalah...",
+        "options": [
+          "Start jongkok",
+          "Start melayang",
+          "Start berdiri",
+          "Start duduk"
+        ],
+        "answer": "Start jongkok"
+      },
+      // 13 (Estafet C2)
+      {
+        "question": "Pelari kedua, ketiga, dan keempat pada nomor lari estafet 4 x 100 meter memulai larinya menggunakan teknik...",
+        "options": [
+          "Start melayang",
+          "Start jongkok pendek",
+          "Start jongkok menengah",
+          "Start berdiri tegak"
+        ],
+        "answer": "Start melayang"
+      },
+      // 14 (Estafet C3)
+      {
+        "question": "Teknik menerima tongkat estafet tanpa menoleh ke belakang sehingga kecepatan lari pelari penerima tetap maksimal disebut cara...",
+        "options": [
+          "Non-visual (tidak melihat)",
+          "Visual (melihat)",
+          "Downsweep berputar",
+          "Overhand langsung"
+        ],
+        "answer": "Non-visual (tidak melihat)"
+      },
+      // 15 (Estafet C1)
+      {
+        "question": "Panjang lintasan zona pergantian tongkat (wissel zone) yang sah dalam perlombaan lari estafet modern sesuai aturan World Athletics adalah...",
+        "options": [
+          "30 meter",
+          "10 meter",
+          "50 meter",
+          "5 meter"
+        ],
+        "answer": "30 meter"
+      },
+      // 16 (Kebugaran Jasmani C1)
+      {
+        "question": "Kemampuan tubuh seseorang untuk melakukan aktivitas fisik sehari-hari secara efisien tanpa mengalami kelelahan yang berarti disebut...",
+        "options": [
+          "Kebugaran jasmani",
+          "Kelentukan sendi",
+          "Keseimbangan statis",
+          "Daya ledak otot"
+        ],
+        "answer": "Kebugaran jasmani"
+      },
+      // 17 (Kebugaran Jasmani C2)
+      {
+        "question": "Latihan lari bolak-balik (shuttle run) dan lari zig-zag bertujuan utama untuk meningkatkan komponen kebugaran jasmani berupa...",
+        "options": [
+          "Kelincahan (agility)",
+          "Kekuatan otot lengan",
+          "Kelentukan tulang belakang",
+          "Daya tahan paru-jantung statis"
+        ],
+        "answer": "Kelincahan (agility)"
+      },
+      // 18 (Kebugaran Jasmani C2)
+      {
+        "question": "Gerakan push-up dan pull-up merupakan bentuk latihan yang difokuskan untuk melatih kekuatan dan daya tahan otot bagian...",
+        "options": [
+          "Lengan, bahu, dan dada",
+          "Tungkai bawah dan betis",
+          "Leher dan pergelangan kaki",
+          "Perut bagian bawah saja"
+        ],
+        "answer": "Lengan, bahu, dan dada"
+      },
+      // 19 (Kebugaran Jasmani C3)
+      {
+        "question": "Untuk melatih daya tahan jantung dan paru-paru (kardiorespirasi), bentuk latihan aerobik yang paling tepat dilakukan secara rutin adalah...",
+        "options": [
+          "Jogging (lari santai jarak jauh) selama 20–30 menit",
+          "Angkat beban maksimal 1 kali repetisi",
+          "Sikap kayang selama 15 detik",
+          "Sit-up cepat selama 10 detik"
+        ],
+        "answer": "Jogging (lari santai jarak jauh) selama 20–30 menit"
+      },
+      // 20 (Kebugaran Jasmani C2)
+      {
+        "question": "Latihan mencium lutut dalam posisi duduk selonjor bermanfaat untuk meningkatkan komponen kebugaran jasmani berupa...",
+        "options": [
+          "Kelentukan (flexibility)",
+          "Kecepatan reaksi",
+          "Kekuatan maksimal",
+          "Koordinasi mata-tangan"
+        ],
+        "answer": "Kelentukan (flexibility)"
+      },
+
+      // --- BAGIAN 2: MODEL HOTS / C4 (20 SOAL: NO. 21 - 40) ---
+      // 21 (Basket HOTS)
+      {
+        "question": "Sebuah tim bola basket sedang tertinggal 2 poin dengan sisa waktu pertandingan tinggal 8 detik, dan mereka menguasai bola di area pertahanan sendiri. Strategi transisi paling efektif untuk membuka peluang menyamakan atau membalikkan keadaan adalah...",
+        "options": [
+          "Melakukan fast break dengan umpan panjang ke pemain yang berlari cepat menuju ring lawan sebelum pertahanan lawan terbentuk",
+          "Melakukan dribbling lambat di area sendiri sambil menunggu pemain lawan mendekat",
+          "Mengoper bola memutar di garis tengah selama 7 detik sebelum menembak dari jarak jauh",
+          "Meminta seluruh pemain bertahan di bawah ring sendiri untuk menjaga rebound"
+        ],
+        "answer": "Melakukan fast break dengan umpan panjang ke pemain yang berlari cepat menuju ring lawan sebelum pertahanan lawan terbentuk"
+      },
+      // 22 (Basket HOTS)
+      {
+        "question": "Saat melakukan tembakan lay-up dari sisi kanan ring basket, seorang pemain sering mengalami bola memantul terlalu keras keluar ring. Setelah dianalisis, kesalahan utama yang terjadi pada fase tolakan akhir adalah...",
+        "options": [
+          "Pemain mendorong bola terlalu kuat ke depan alih-alih melepaskannya lembut ke arah kotak kecil papan pantul di atas ring",
+          "Pemain melompat menggunakan tumpuan kaki kiri saat menembak dengan tangan kanan",
+          "Pemain memandang ke arah keranjang saat melangkah dua langkah terakhir",
+          "Pemain menangkap bola dengan kedua tangan sebelum melakukan tolakan"
+        ],
+        "answer": "Pemain mendorong bola terlalu kuat ke depan alih-alih melepaskannya lembut ke arah kotak kecil papan pantul di atas ring"
+      },
+      // 23 (Basket HOTS)
+      {
+        "question": "Dalam pertandingan bola basket, pemain penyerang menghentikan dribbling dan memegang bola dengan kedua tangan, lalu melangkahkan kaki tumpuan (pivot) sebanyak dua kali tanpa melepaskan bola. Keputusan wasit yang tepat terhadap pelanggaran ini adalah...",
+        "options": [
+          "Menyatakan pelanggaran travelling dan memberikan lemparan ke dalam (throw-in) bagi tim lawan",
+          "Menyatakan double dribble dan memberikan dua tembakan bebas bagi tim lawan",
+          "Memberikan kartu kuning kepada pemain dan melanjutkan permainan",
+          "Menyatakan pelanggaran 3 detik di area bersyarat"
+        ],
+        "answer": "Menyatakan pelanggaran travelling dan memberikan lemparan ke dalam (throw-in) bagi tim lawan"
+      },
+      // 24 (Basket HOTS)
+      {
+        "question": "Tim lawan memiliki dua penembak jitu (shooter) yang sangat akurat dari luar garis tiga angka, namun pemain tengah (center) mereka bertubuh pendek. Pola pertahanan yang paling tepat diterapkan untuk meredam keunggulan lawan tersebut adalah...",
+        "options": [
+          "Menerapkan pertahanan man-to-man ketat di area perimeter luar untuk menutup ruang tembak tiga angka",
+          "Menumpuk seluruh 5 pemain bertahan tepat di bawah keranjang (zone 2-3 sempit)",
+          "Membiarkan pemain luar menembak bebas dan fokus menangkap bola pantul saja",
+          "Melakukan pelanggaran sengaja setiap kali lawan melewati garis tengah"
+        ],
+        "answer": "Menerapkan pertahanan man-to-man ketat di area perimeter luar untuk menutup ruang tembak tiga angka"
+      },
+      // 25 (Basket HOTS)
+      {
+        "question": "Ketika melakukan chest pass kepada teman yang dijaga ketat lawan dari arah depan, bola berhasil dipotong (intercept) oleh tangan lawan. Evaluasi teknik operan yang seharusnya dipilih pengumpan pada situasi tersebut adalah...",
+        "options": [
+          "Menggunakan bounce pass rendah ke arah ruang kosong di samping kaki lawan yang menjaga",
+          "Mengoper chest pass lebih lambat sejajar dada pemain bertahan",
+          "Memantulkan bola dua kali di tempat sebelum mengoper",
+          "Melempar bola lurus ke arah wajah pemain bertahan"
+        ],
+        "answer": "Menggunakan bounce pass rendah ke arah ruang kosong di samping kaki lawan yang menjaga"
+      },
+      // 26 (Sepak Bola HOTS)
+      {
+        "question": "Seorang penyerang berdiri di belakang bek terakhir tim bertahan saat rekannya menendang bola umpan terobosan dari tengah lapangan, lalu penyerang tersebut berlari mengejar bola dan mencetak gol. Analisis keputusan wasit yang paling tepat berdasarkan aturan FIFA adalah...",
+        "options": [
+          "Gol dianulir karena penyerang sudah berada dalam posisi offside pada saat bola disentuh/dioper oleh rekannya",
+          "Gol dinyatakan sah karena penyerang mengejar bola setelah bola ditendang",
+          "Gol dianulir dan tim bertahan mendapat hadiah tendangan sudut",
+          "Gol dinyatakan sah asalkan penyerang tidak menyentuh kiper lawan"
+        ],
+        "answer": "Gol dianulir karena penyerang sudah berada dalam posisi offside pada saat bola disentuh/dioper oleh rekannya"
+      },
+      // 27 (Sepak Bola HOTS)
+      {
+        "question": "Tim A unggul 1-0 hingga menit ke-82 melawan Tim B yang gencar melakukan serangan melalui umpan-umpan lambung ke kotak penalti. Penyesuaian taktik yang paling rasional bagi pelatih Tim A adalah...",
+        "options": [
+          "Mengubah formasi menjadi lebih rapat di lini tengah dan belakang (misalnya 5-4-1) serta menjaga organisasi pertahanan",
+          "Menginstruksikan seluruh pemain belakang maju melewati garis tengah untuk melakukan pressing tinggi",
+          "Menarik keluar penjaga gawang dan menggantinya dengan penyerang tambahan",
+          "Meminta pemain bertahan melakukan tekel keras dari belakang di dalam kotak penalti"
+        ],
+        "answer": "Mengubah formasi menjadi lebih rapat di lini tengah dan belakang (misalnya 5-4-1) serta menjaga organisasi pertahanan"
+      },
+      // 28 (Sepak Bola HOTS)
+      {
+        "question": "Dalam latihan mengontrol bola lambung (trapping), bola sering memantul jauh dari kaki siswa sehingga mudah direbut lawan. Kesalahan mekanika gerak yang menyebabkan pantulan keras tersebut adalah...",
+        "options": [
+          "Kaki penahan ditegangkan dan didorong ke depan saat bola menyentuh kaki, bukannya ditarik mengikuti arah jatuh bola untuk meredam benturan",
+          "Mata pemain terlalu fokus melihat arah datangnya bola dari udara",
+          "Lutut kaki tumpuan sedikit ditekuk untuk menjaga keseimbangan tubuh",
+          "Perkenaan bola tepat berada di bagian tengah punggung kaki"
+        ],
+        "answer": "Kaki penahan ditegangkan dan didorong ke depan saat bola menyentuh kaki, bukannya ditarik mengikuti arah jatuh bola untuk meredam benturan"
+      },
+      // 29 (Sepak Bola HOTS)
+      {
+        "question": "Saat melakukan lemparan ke dalam (throw-in), seorang pemain mengangkat salah satu kakinya hingga terlepas dari tanah ketika bola dilepaskan dari atas kepala. Dampak aturan yang terjadi akibat kesalahan tersebut adalah...",
+        "options": [
+          "Wasit membatalkan lemparan dan memberikan hak lemparan ke dalam kepada tim lawan di titik yang sama",
+          "Pemain diperbolehkan mengulang lemparan ke dalam sebanyak satu kali lagi",
+          "Wasit memberikan hadiah tendangan bebas langsung bagi tim lawan",
+          "Permainan tetap dilanjutkan selama bola masuk ke lapangan"
+        ],
+        "answer": "Wasit membatalkan lemparan dan memberikan hak lemparan ke dalam kepada tim lawan di titik yang sama"
+      },
+      // 30 (Sepak Bola HOTS)
+      {
+        "question": "Penyerang sayap memiliki kecepatan lari tinggi, sedangkan bek sayap lawan memiliki postur besar namun lambat berbalik arah. Pola serangan paling efektif yang dapat dieksploitasi oleh tim penyerang adalah...",
+        "options": [
+          "Memanfaatkan umpan terobosan (through pass) ke ruang kosong di belakang garis pertahanan sisi sayap lawan",
+          "Mengandalkan duel sundulan bola tinggi statis di depan kotak penalti",
+          "Melakukan operan pendek bolak-balik di depan gawang sendiri",
+          "Menendang bola langsung dari garis tengah lapangan setiap kali menguasai bola"
+        ],
+        "answer": "Memanfaatkan umpan terobosan (through pass) ke ruang kosong di belakang garis pertahanan sisi sayap lawan"
+      },
+      // 31 (Estafet HOTS)
+      {
+        "question": "Dalam perlombaan lari estafet 4 x 100 meter, regu kelas 7.2 memiliki catatan waktu individu tercepat, tetapi kalah dari kelas 7.5 karena pelari kedua harus mengerem larinya saat menerima tongkat. Analisis penyebab utama kegagalan tersebut adalah...",
+        "options": [
+          "Pelari kedua terlambat melakukan start melayang sehingga jarak dengan pelari pertama terlalu dekat di zona pergantian",
+          "Pelari pertama berlari terlalu cepat sejak aba-aba start jongkok",
+          "Pelari kedua menggunakan teknik penerimaan non-visual tanpa menoleh",
+          "Tongkat estafet dipegang menggunakan tangan kanan oleh pelari pertama"
+        ],
+        "answer": "Pelari kedua terlambat melakukan start melayang sehingga jarak dengan pelari pertama terlalu dekat di zona pergantian"
+      },
+      // 32 (Estafet HOTS)
+      {
+        "question": "Pada nomor lari estafet 4 x 400 meter, pelari penerima umumnya menggunakan teknik visual (menoleh melihat pemberi tongkat), berbeda dengan nomor 4 x 100 meter yang menggunakan teknik non-visual. Alasan taktis di balik perbedaan ini adalah...",
+        "options": [
+          "Pada jarak 400 meter pelari pemberi sudah mengalami kelelahan berat sehingga kecepatan datangnya tidak konstan dan perlu penyesuaian visual",
+          "Zona pergantian tongkat 4 x 400 meter jauh lebih sempit yaitu hanya 5 meter",
+          "Aturan atletik melarang penggunaan teknik non-visual pada lintasan melengkung",
+          "Tongkat estafet pada nomor 4 x 400 meter berukuran dua kali lebih berat"
+        ],
+        "answer": "Pada jarak 400 meter pelari pemberi sudah mengalami kelelahan berat sehingga kecepatan datangnya tidak konstan dan perlu penyesuaian visual"
+      },
+      // 33 (Estafet HOTS)
+      {
+        "question": "Ketika tim estafet memasuki garis finis dengan catatan waktu tercepat, juri lintasan menyatakan tim tersebut didiskualifikasi. Setelah ditinjau, pelari ketiga memberikan tongkat kepada pelari keempat 2 meter sebelum garis awal zona pergantian. Mengapa pelanggaran ini berakibat diskualifikasi?",
+        "options": [
+          "Karena perpindahan tongkat dari tangan pemberi ke tangan penerima wajib terjadi di dalam batas zona pergantian yang sah",
+          "Karena pelari ketiga tidak berteriak memberi aba-aba saat menyerahkan tongkat",
+          "Karena pelari keempat berlari di lintasan bagian dalam",
+          "Karena tongkat estafet sempat menyentuh bahu pelari penerima"
+        ],
+        "answer": "Karena perpindahan tongkat dari tangan pemberi ke tangan penerima wajib terjadi di dalam batas zona pergantian yang sah"
+      },
+      // 34 (Estafet HOTS)
+      {
+        "question": "Seorang pelatih menyusun urutan pelari estafet 4 x 100 meter: Pelari 1 (start terbaik dan ahli tikungan), Pelari 2 (daya tahan kecepatan tinggi di lintasan lurus), Pelari 3 (ahli berlari di tikungan tajam), dan Pelari 4 (pelari tercepat sekaligus finisher tangguh). Evaluasi terhadap strategi penyusunan ini adalah...",
+        "options": [
+          "Sangat tepat karena menyesuaikan karakteristik lintasan (tikungan dan lurus) serta keunggulan spesifik tiap pelari",
+          "Kurang tepat karena pelari tercepat seharusnya selalu ditempatkan sebagai pelari pertama",
+          "Salah karena pelari ketiga seharusnya tidak berlari melewati tikungan lintasan",
+          "Tidak berpengaruh terhadap total waktu tempuh karena semua pelari menempuh jarak sama"
+        ],
+        "answer": "Sangat tepat karena menyesuaikan karakteristik lintasan (tikungan dan lurus) serta keunggulan spesifik tiap pelari"
+      },
+      // 35 (Estafet HOTS)
+      {
+        "question": "Dalam praktik pergantian tongkat secara berselang-seling (alternating), pelari pertama membawa tongkat dengan tangan kanan, pelari kedua menerima dengan tangan kiri, pelari ketiga menerima dengan tangan kanan, dan pelari keempat menerima dengan tangan kiri. Keuntungan utama pola ini adalah...",
+        "options": [
+          "Pelari tidak perlu memindahkan tongkat dari satu tangan ke tangan lain saat berlari sehingga meminimalkan risiko tongkat terjatuh",
+          "Memungkinkan pelari penerima berlari mundur menghadap pelari pemberi",
+          "Mengurangi panjang lintasan tikungan yang harus ditempuh pelari ketiga",
+          "Membuat pelari pertama dapat menggunakan start berdiri"
+        ],
+        "answer": "Pelari tidak perlu memindahkan tongkat dari satu tangan ke tangan lain saat berlari sehingga meminimalkan risiko tongkat terjatuh"
+      },
+      // 36 (Kebugaran Jasmani HOTS)
+      {
+        "question": "Seorang siswa memiliki kelincahan dan kecepatan lari sprint yang sangat baik, tetapi setelah bermain sepak bola selama 15 menit ia langsung kelelahan berat dan napasnya tersengal-sengal. Berdasarkan hasil analisis kebugaran jasmani, komponen yang paling lemah dan perlu segera dilatih adalah...",
+        "options": [
+          "Daya tahan kardiorespirasi (jantung dan paru-paru)",
+          "Kelentukan otot tungkai dan pinggul",
+          "Kecepatan reaksi awal (reaction time)",
+          "Keseimbangan dinamis tubuh"
+        ],
+        "answer": "Daya tahan kardiorespirasi (jantung dan paru-paru)"
+      },
+      // 37 (Kebugaran Jasmani HOTS)
+      {
+        "question": "Setelah melakukan latihan kebugaran jasmani intensitas tinggi, seorang siswa langsung duduk berselonjor dan diam tanpa melakukan pendinginan (cooling down). Dampak fisiologis yang paling mungkin dialami siswa tersebut adalah...",
+        "options": [
+          "Penumpukan asam laktat di otot yang memicu kram, pusing, serta pegal berlebih keesokan harinya",
+          "Peningkatan kapasitas volume paru-paru secara mendadak",
+          "Penurunan suhu tubuh terlalu cepat hingga di bawah 30 derajat Celsius",
+          "Peningkatan kekuatan massa otot lengan secara instan"
+        ],
+        "answer": "Penumpukan asam laktat di otot yang memicu kram, pusing, serta pegal berlebih keesokan harinya"
+      },
+      // 38 (Kebugaran Jasmani HOTS)
+      {
+        "question": "Seorang siswa berlatih push-up setiap hari dengan jumlah repetisi dan beban yang selalu sama selama 3 bulan, namun kekuatan otot lengannya tidak lagi meningkat. Berdasarkan prinsip latihan kebugaran jasmani, kesalahan program latihannya adalah...",
+        "options": [
+          "Tidak menerapkan prinsip beban berlebih secara bertahap (progressive overload) sehingga tubuh sudah beradaptasi",
+          "Melakukan gerakan push-up terlalu perlahan saat menurunkan badan",
+          "Melakukan pemanasan dinamis selama 10 menit sebelum latihan inti",
+          "Mengonsumsi air putih yang cukup setelah selesai berolahraga"
+        ],
+        "answer": "Tidak menerapkan prinsip beban berlebih secara bertahap (progressive overload) sehingga tubuh sudah beradaptasi"
+      },
+      // 39 (Kebugaran Jasmani HOTS)
+      {
+        "question": "Dalam tes kebugaran jasmani siswa SMP, Andi memperoleh nilai sangat baik pada tes lari 50 meter dan lompat tegak, tetapi mendapat nilai kurang pada tes lari jarak sedang 1.000 meter. Kesimpulan profil kebugaran Andi yang paling tepat adalah...",
+        "options": [
+          "Andi unggul pada komponen anaerobik (kecepatan dan daya ledak), namun lemah pada komponen daya tahan aerobik",
+          "Andi memiliki daya tahan jantung yang sangat prima, namun lemah pada kekuatan otot tungkai",
+          "Andi tidak memiliki koordinasi gerak dan kelentukan sendi sama sekali",
+          "Andi mengalami kelebihan massa otot sehingga tidak mampu berlari cepat"
+        ],
+        "answer": "Andi unggul pada komponen anaerobik (kecepatan dan daya ledak), namun lemah pada komponen daya tahan aerobik"
+      },
+      // 40 (Kebugaran Jasmani HOTS)
+      {
+        "question": "Seorang atlet bola basket ingin meningkatkan kemampuan melompat tinggi saat melakukan rebound dan lay-up. Kombinasi latihan kebugaran jasmani yang paling spesifik untuk mencapai target tersebut adalah...",
+        "options": [
+          "Squat jump, box jump, dan calf raises untuk melatih daya ledak (explosive power) otot tungkai",
+          "Sit-up, back-up, dan plank statis untuk melatih kekuatan otot punggung",
+          "Lari maraton 10 km setiap hari untuk melatih daya tahan aerobik lambat",
+          "Peregangan statis bahu dan pergelangan tangan selama 30 menit"
+        ],
+        "answer": "Squat jump, box jump, dan calf raises untuk melatih daya ledak (explosive power) otot tungkai"
+      },
+
+      // --- BAGIAN 3: MODEL STEM (10 SOAL: NO. 41 - 50) ---
+      // 41 (STEM - Fisika Parabola Basket)
+      {
+        "question": "Saat melakukan tembakan bebas (free throw) pada bola basket, ketinggian ring adalah 3,05 meter. Secara prinsip fisika gerak parabola, mengapa lintasan bola yang dilepaskan dengan sudut elevasi sekitar 50°–55° memiliki peluang masuk lebih besar dibandingkan lemparan datar bersudut 20°?",
+        "options": [
+          "Lintasan melengkung tinggi memperlebar luas bukaan efektif lingkaran ring yang dimasuki bola dari arah atas",
+          "Sudut elevasi besar menghilangkan pengaruh gaya gravitasi bumi pada bola",
+          "Lemparan datar memperbesar diameter bola basket akibat gesekan udara",
+          "Lintasan tinggi membuat kecepatan pantulan papan menjadi nol"
+        ],
+        "answer": "Lintasan melengkung tinggi memperlebar luas bukaan efektif lingkaran ring yang dimasuki bola dari arah atas"
+      },
+      // 42 (STEM - Fisika Tekanan & Pantulan Basket)
+      {
+        "question": "Dalam uji kelayakan standar FIBA, bola basket dijatuhkan bebas dari ketinggian 1,80 meter ke lantai kayu dan harus memantul setinggi 1,20–1,40 meter. Jika tekanan udara di dalam bola terlalu rendah, bola hanya memantul setinggi 0,70 meter karena...",
+        "options": [
+          "Sebagian besar energi kinetik saat tumbukan berubah menjadi panas akibat deformasi kulit bola yang lembek sehingga koefisien restitusi menurun",
+          "Massa total bola basket bertambah dua kali lipat saat tekanan udara berkurang",
+          "Gaya gravitasi di permukaan lantai kayu meningkat secara tiba-tiba",
+          "Gesekan udara di atas lantai menahan laju pantulan bola ke atas"
+        ],
+        "answer": "Sebagian besar energi kinetik saat tumbukan berubah menjadi panas akibat deformasi kulit bola yang lembek sehingga koefisien restitusi menurun"
+      },
+      // 43 (STEM - Fisika Aerodinamika & Gaya Sepak Bola)
+      {
+        "question": "Seorang pemain sepak bola menendang bola dengan perkenaan agak ke sisi samping pusat massa bola sehingga bola berputar pada porosnya (spin) saat melayang di udara. Dalam fisika fluida, lintasan bola yang melengkung tajam (banana kick) akibat perbedaan tekanan udara di kedua sisi bola disebut...",
+        "options": [
+          "Efek Magnus",
+          "Hukum Pascal",
+          "Gaya Archimedes",
+          "Resonansi gelombang"
+        ],
+        "answer": "Efek Magnus"
+      },
+      // 44 (STEM - Fisika Gaya Gesek Sepak Bola)
+      {
+        "question": "Ketika pertandingan sepak bola berlangsung di lapangan rumput basah akibat hujan, bola yang dioper datar meluncur jauh lebih cepat dan sulit dikontrol dibandingkan saat lapangan kering. Penjelasan ilmiah yang tepat mengenai fenomena tersebut adalah...",
+        "options": [
+          "Lapisan air mengurangi koefisien gaya gesek kinetis antara permukaan kulit bola dan rumput sehingga perlambatan bola menjadi lebih kecil",
+          "Air hujan memperbesar gaya tarik gravitasi ke arah gawang lawan",
+          "Bola sepak menjadi lebih ringan ketika permukaannya terkena air",
+          "Tekanan udara di dalam bola meningkat drastis saat terkena air dingin"
+        ],
+        "answer": "Lapisan air mengurangi koefisien gaya gesek kinetis antara permukaan kulit bola dan rumput sehingga perlambatan bola menjadi lebih kecil"
+      },
+      // 45 (STEM - Matematika Kecepatan Estafet)
+      {
+        "question": "Dalam perlombaan lari estafet 4 x 100 meter, sebuah regu mencatat waktu tempuh pelari ke-1 sebesar 12,5 detik, pelari ke-2 sebesar 11,8 detik, pelari ke-3 sebesar 12,2 detik, dan pelari ke-4 sebesar 11,5 detik. Berapakah kecepatan rata-rata regu tersebut sepanjang total lintasan 400 meter?",
+        "options": [
+          "8,33 meter/detik",
+          "9,50 meter/detik",
+          "7,25 meter/detik",
+          "10,00 meter/detik"
+        ],
+        "answer": "8,33 meter/detik"
+      },
+      // 46 (STEM - Matematika & Fisika Zona Estafet)
+      {
+        "question": "Pelari kedua dalam estafet 4 x 100 meter mulai berlari saat pelari pertama melewati tanda kontrol berjarak 7 meter sebelum zona pergantian. Jika pelari pertama berlari dengan kecepatan konstan 8 m/s dan pelari kedua berakselerasi hingga menyamai kecepatan 8 m/s setelah menempuh jarak 15 meter di dalam zona, berapa waktu yang dibutuhkan sejak pelari pertama melewati tanda kontrol hingga pertemuan tongkat?",
+        "options": [
+          "2,75 detik",
+          "1,85 detik",
+          "3,50 detik",
+          "1,20 detik"
+        ],
+        "answer": "2,75 detik"
+      },
+      // 47 (STEM - Matematika & Fisiologi Denyut Nadi Latihan)
+      {
+        "question": "Denyut nadi maksimal (HRmax) seseorang dihitung menggunakan rumus 220 dikurangi usia (dalam tahun). Jika seorang siswa kelas 7 berusia 13 tahun ingin berlatih kebugaran kardiorespirasi pada zona latihan aerobik sedang (70% hingga 80% dari HRmax), rentang denyut nadi target per menit yang harus dicapai adalah...",
+        "options": [
+          "145 – 166 denyut/menit",
+          "110 – 125 denyut/menit",
+          "180 – 200 denyut/menit",
+          "90 – 105 denyut/menit"
+        ],
+        "answer": "145 – 166 denyut/menit"
+      },
+      // 48 (STEM - Matematika Indeks Massa Tubuh / IMT)
+      {
+        "question": "Indeks Massa Tubuh (IMT) dihitung dengan rumus berat badan (kg) dibagi kuadrat tinggi badan (meter). Seorang siswa memiliki berat badan 45 kg dan tinggi badan 150 cm (1,50 meter). Berdasarkan perhitungan matematis tersebut, nilai IMT siswa adalah...",
+        "options": [
+          "20,0 kg/m²",
+          "30,0 kg/m²",
+          "15,0 kg/m²",
+          "22,5 kg/m²"
+        ],
+        "answer": "20,0 kg/m²"
+      },
+      // 49 (STEM - Biologi & Kimia Energi Tubuh)
+      {
+        "question": "Saat melakukan lari jarak jauh 2.400 meter (tes Cooper), tubuh memerlukan pasokan energi berkelanjutan melalui sistem metabolisme aerobik. Senyawa kimia utama yang dihirup melalui paru-paru untuk membakar glukosa dan lemak menjadi energi gerak (ATP) adalah...",
+        "options": [
+          "Oksigen (O₂)",
+          "Karbon dioksida (CO₂)",
+          "Nitrogen (N₂)",
+          "Asam laktat"
+        ],
+        "answer": "Oksigen (O₂)"
+      },
+      // 50 (STEM - Teknologi Wearable & Analisis Data Kebugaran)
+      {
+        "question": "Dalam pembelajaran PJOK berbasis teknologi, siswa menggunakan jam pintar (smartwatch) yang mencatat grafik detak jantung, jarak tempuh, dan kecepatan rata-rata (pace) selama latihan lari 15 menit. Manfaat utama analisis data sensor digital tersebut bagi siswa adalah...",
+        "options": [
+          "Memantau intensitas beban kerja jantung secara objektif dan akurat agar latihan tetap aman serta sesuai zona kebugaran",
+          "Menggantikan kebutuhan pemanasan otot sebelum berolahraga",
+          "Menambah panjang langkah kaki secara otomatis saat berlari",
+          "Menghilangkan kebutuhan istirahat setelah latihan intensitas berat"
+        ],
+        "answer": "Memantau intensitas beban kerja jantung secara objektif dan akurat agar latihan tetap aman serta sesuai zona kebugaran"
+      }
+    ];
+
+    function generateExamQuestions() {
+      return [...BASE_QUESTIONS].sort(() => Math.random() - 0.5);
+    }
+
+    // FUNGSI JAM DIGITAL HITUNG MUNDUR 60 MENIT
+    function startCountdownTimer() {
+      const timerElem = document.getElementById("timer-display");
+      timerInterval = setInterval(() => {
+        if (!examActive) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        remainingSeconds--;
+        const mins = Math.floor(remainingSeconds / 60);
+        const secs = remainingSeconds % 60;
+        timerElem.innerText = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+
+        if (remainingSeconds <= 300) {
+          timerElem.classList.add("timer-warning");
+        }
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          isTimeUp = true;
+          examActive = false;
+          document.getElementById("cheat-modal").style.display = "none";
+          showResult();
+        }
+      }, 1000);
+    }
+
+    // DETEKSI PINDAH TAB / KELUAR APLIKASI (ANTI-CURANG 3X)
+    document.addEventListener("visibilitychange", function() {
+      if (document.hidden && examActive) {
+        handleCheatDetected();
+      }
+    });
+
+    function handleCheatDetected() {
+      cheatCount++;
+      document.getElementById("cheat-badge").innerText = "PEL: " + cheatCount + "/3";
+
+      if (cheatCount < 3) {
+        document.getElementById("cheat-msg").innerText = 
+          "PERINGATAN KE-" + cheatCount + " DARI 3!\n\nDILARANG MEMBUKA TAB ATAU APLIKASI LAIN! JIKA TERULANG SAMPAI 3 KALI, UJIAN OTOMATIS BERHENTI DAN ANDA DINYATAKAN GAGAL UJIAN!";
+        document.getElementById("cheat-modal").style.display = "flex";
+      } else {
+        isFailedByCheat = true;
+        examActive = false;
+        clearInterval(timerInterval);
+        document.getElementById("cheat-modal").style.display = "none";
+        showResult();
+      }
+    }
+
+    function closeCheatModal() {
+      document.getElementById("cheat-modal").style.display = "none";
+    }
+
+    function calculateRank(sc) {
+      if (sc <= 20) return "WARRIOR ⚔️";
+      if (sc <= 40) return "ELITE 🛡️";
+      if (sc <= 60) return "MASTER ⚔️✨";
+      if (sc <= 75) return "GRANDMASTER 👑";
+      if (sc <= 85) return "EPIC 💎";
+      if (sc <= 95) return "LEGEND 🦅";
+      return "MYTHIC 🌟🔥";
+    }
+
+    function startQuiz() {
+      try {
+        const nameInput = document.getElementById("student-name");
+        const classInput = document.getElementById("student-class");
+        const nameVal = nameInput ? nameInput.value.trim() : "";
+        const classVal = classInput ? classInput.value : "";
+
+        if (!nameVal || !classVal) {
+          alert("Harap isi Nama Lengkap dan pilih Kelas (7.1 - 7.8) terlebih dahulu!");
+          return;
+        }
+
+        studentName = nameVal;
+        studentClass = classVal;
+        document.getElementById("display-student").innerText = studentName + " (" + studentClass + ")";
+
+        quizList = generateExamQuestions();
+
+        document.getElementById("start-screen").style.display = "none";
+        document.getElementById("quiz-area").style.display = "flex";
+        examActive = true;
+
+        startCountdownTimer();
+        loadQuestion();
+      } catch (err) {
+        alert("Terjadi kesalahan teknis: " + err.message);
+      }
+    }
+
+    function loadQuestion() {
+      isAnswering = false;
+
+      const q = quizList[currentQuestionIdx];
+      document.getElementById("q-number").innerText = "SOAL " + (currentQuestionIdx + 1) + " / " + quizList.length;
+      document.getElementById("q-title").innerText = q.question;
+
+      // Render Opsi Jawaban Objektif Acak Tanpa Huruf A/B/C/D
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+      shuffledOptions.forEach((opt) => {
+        const btn = document.createElement("div");
+        btn.className = "option-card";
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        container.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedOpt, btnElem) {
+      if (isAnswering || !examActive) return;
+      isAnswering = true;
+      answeredCount++;
+
+      const q = quizList[currentQuestionIdx];
+      const isCorrect = (selectedOpt === q.answer);
+
+      if (isCorrect) {
+        correctCount++;
+        score = Math.round((correctCount / quizList.length) * 100);
+        btnElem.classList.add("correct-selected");
+      }
+
+      document.getElementById("score-badge").innerText = score;
+      document.getElementById("rank-badge").innerText = calculateRank(score);
+
+      setTimeout(() => {
+        if (!examActive) return;
+        currentQuestionIdx++;
+        if (currentQuestionIdx < quizList.length) {
+          loadQuestion();
+        } else {
+          examActive = false;
+          clearInterval(timerInterval);
+          showResult();
+        }
+      }, 900);
+    }
+
+    function showResult() {
+      clearInterval(timerInterval);
+      examActive = false;
+      document.getElementById("quiz-area").style.display = "none";
+      document.getElementById("result-screen").style.display = "flex";
+
+      const resultTitleElem = document.getElementById("result-title");
+      let statusKeterangan = "";
+
+      if (isFailedByCheat) {
+        resultTitleElem.innerText = "❌ GAGAL UJIAN (CURANG 3X) ❌";
+        resultTitleElem.style.color = "#ef4444";
+        statusKeterangan = "GAGAL UJIAN (BUKA TAB LAIN 3X)";
+      } else if (isTimeUp) {
+        resultTitleElem.innerText = "⏰ WAKTU UJIAN HABIS! ⏰";
+        resultTitleElem.style.color = "#ffe600";
+        statusKeterangan = score >= 75 ? "TUNTAS (WAKTU HABIS)" : "REMEDIAL (WAKTU HABIS)";
+      } else {
+        resultTitleElem.innerText = "HASIL SUMATIF AKHIR PJOK";
+        statusKeterangan = score >= 75 ? "TUNTAS (JUJUR)" : "REMEDIAL (JUJUR)";
+      }
+
+      const finalRank = isFailedByCheat ? "DISKUALIFIKASI 🚫" : calculateRank(score);
+      document.getElementById("final-score").innerText = score + " / 100";
+      document.getElementById("final-detail").innerText = 
+        "Soal Terjawab: " + answeredCount + " | Jawaban Benar: " + correctCount + " dari " + quizList.length + " Soal";
+      document.getElementById("final-rank").innerText = "STATUS: " + finalRank;
+
+      sendToGoogleSheets(finalRank, statusKeterangan);
+    }
+
+    function sendToGoogleSheets(rankText, statusText) {
+      const statusElem = document.getElementById("sync-status");
+
+      if (!GOOGLE_SHEET_SCRIPT_URL || GOOGLE_SHEET_SCRIPT_URL.includes("TEMPEL_URL")) {
+        statusElem.innerText = "⚠️ URL Google Sheets Pak Rian belum dipasang.";
+        statusElem.style.color = "#ffe600";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("nama", studentName);
+      formData.append("kelas", studentClass);
+      formData.append("skor", score);
+      formData.append("terjawab", answeredCount);
+      formData.append("benar", correctCount);
+      formData.append("rank", rankText);
+      formData.append("status", statusText);
+
+      fetch(GOOGLE_SHEET_SCRIPT_URL, {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
+      })
+      .then(() => {
+        statusElem.innerText = "✅ Data otomatis masuk ke Tab Kelas " + studentClass + " di Google Sheets Pak Rian!";
+      })
+      .catch(() => {
+        statusElem.innerText = "❌ Gagal mengirim nilai. Periksa koneksi internet.";
+        statusElem.style.color = "#ef4444";
+      });
+    }
+  </script>
+</body>
+</html>
